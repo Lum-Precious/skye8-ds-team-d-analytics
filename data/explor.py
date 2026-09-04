@@ -135,3 +135,85 @@ print("\n=== UNMAPPED PRODUCTS (first 20) ===")
 unmapped = stock[stock['product_code'].isna()]['item_description'].unique()
 print(unmapped[:20])
 print(f"\nTotal unmapped: {len(unmapped)}")
+
+# check unit variations
+print("\n=== UNIT VARIATIONS ===")
+print("Stock count units:")
+print(stock['quantity_unit'].unique())
+
+print("\nDelivery units:")
+print(deliveries[['cartons', 'units_per_carton']].head())
+
+# check pack sizes from ERP
+print("\nPack sizes from ERP:")
+print(products[['product_code', 'product_name', 'pack_size']].head(10))
+
+# ===== UNIT HANDLING =====
+# merge pack sizes into stock data
+stock_with_packs = stock.merge(
+    products[['product_code', 'pack_size']],
+    on='product_code',
+    how='left'
+)
+
+# convert stock quantity to units
+def convert_to_units(row):
+    if pd.isna(row['product_code']):
+        return None  # unmapped product
+    if row['quantity_unit'] == 'packs':
+        return row['quantity'] * row['pack_size']
+    else:  # already in units
+        return row['quantity']
+
+stock_with_packs['quantity_units'] = stock_with_packs.apply(convert_to_units, axis=1)
+
+# check results
+print("\n=== UNIT CONVERSION RESULTS ===")
+print(stock_with_packs[['item_description', 'quantity', 'quantity_unit', 'pack_size', 'quantity_units']].head(10))
+
+# check for nulls (unmapped products)
+null_units = stock_with_packs['quantity_units'].isna().sum()
+print(f"\nRows with null units (unmapped products): {null_units}")
+
+# ===== DATE HANDLING =====
+print("\n=== DATE FORMATS ===")
+print("Stock counted_on sample:")
+print(stock['counted_on'].head(10))
+
+print("\nPOS sold_on sample:")
+print(pos['sold_on'].head(10))
+
+print("\nDeliveries delivered_on sample:")
+print(deliveries['delivered_on'].head(10))
+
+# ===== DATE PARSING =====
+from dateutil import parser
+
+def parse_date_robust(date_str):
+    try:
+        return pd.to_datetime(date_str, dayfirst=True)
+    except:
+        try:
+            return pd.to_datetime(date_str)
+        except:
+            return None
+
+# Apply to all date columns
+stock['counted_on_parsed'] = stock['counted_on'].apply(parse_date_robust)
+pos['sold_on_parsed'] = pos['sold_on'].apply(parse_date_robust)
+deliveries['delivered_on_parsed'] = deliveries['delivered_on'].apply(parse_date_robust)
+
+print("\n=== PARSED DATES ===")
+print("Stock sample:")
+print(stock[['counted_on', 'counted_on_parsed']].head(5))
+
+print("\nPOS sample:")
+print(pos[['sold_on', 'sold_on_parsed']].head(5))
+
+print("\nDeliveries sample:")
+print(deliveries[['delivered_on', 'delivered_on_parsed']].head(5))
+
+# check for parsing failures
+print(f"\nStock parse failures: {stock['counted_on_parsed'].isna().sum()}")
+print(f"POS parse failures: {pos['sold_on_parsed'].isna().sum()}")
+print(f"Deliveries parse failures: {deliveries['delivered_on_parsed'].isna().sum()}")
