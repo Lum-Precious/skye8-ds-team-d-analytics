@@ -93,3 +93,45 @@ stock['branch_id'] = stock['branch'].map(branch_map)
 # quick check — should be empty
 print("\n=== UNMAPPED BRANCHES (should be empty) ===")
 print(stock[stock['branch_id'].isna()]['branch'].unique())
+
+# check product name variations in stock counts
+print("\n=== PRODUCT NAME VARIATIONS IN STOCK (first 20) ===")
+print(stock['item_description'].unique()[:20])
+
+print("\n=== PRODUCT NAMES FROM ERP ===")
+print(products['product_name'].values)
+
+# temp product mapping — hardcoded for prototype
+# maps stock descriptions to ERP product codes
+product_map = {
+    'Ranitidine 150mg Tablets': 'SKU1017',
+    'Artemether-Lumefantrine  20/120mg  Tablet': 'SKU1007',
+    'Amoxicillin 250mg Capsules': 'SKU1038',
+    'ORS Sachet  20.5g  Sachet': 'SKU1018',
+    'Ferrous Sulphate 200mg Tablets': 'SKU1024',
+    'Ceftriaxone': 'SKU1033',
+    'multivitamin -': 'SKU1027',
+    'Povidone Iodine': 'SKU1031',
+    'artesunate 60mg': 'SKU1008',
+    'Coartem': 'SKU1010',
+    'doxycycline 100mg': 'SKU1035',
+    'Erythromycin 250mg Tablets': 'SKU1036',
+    'Cetirizine 10mg Tablets': 'SKU1021',
+    'QUININE 300MG TABLETS': 'SKU1009',
+    'AMOXICILLIN 500MG CAPSULES': 'SKU1003',
+    'Paracetamol 500mg': 'SKU1001',
+    'Loratadine 10mg Tablets': 'SKU1022',
+    'Gentamicin 80mg Injections': 'SKU1034',
+    'Vitamin C 500mg Tablets': 'SKU1026',
+    'Metformin 500mg Tablets': 'SKU1012',
+    # add more as needed — will check unmapped below
+}
+
+# apply mapping
+stock['product_code'] = stock['item_description'].map(product_map)
+
+# check unmapped
+print("\n=== UNMAPPED PRODUCTS (first 20) ===")
+unmapped = stock[stock['product_code'].isna()]['item_description'].unique()
+print(unmapped[:20])
+print(f"\nTotal unmapped: {len(unmapped)}")
