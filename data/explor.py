@@ -217,3 +217,30 @@ print(deliveries[['delivered_on', 'delivered_on_parsed']].head(5))
 print(f"\nStock parse failures: {stock['counted_on_parsed'].isna().sum()}")
 print(f"POS parse failures: {pos['sold_on_parsed'].isna().sum()}")
 print(f"Deliveries parse failures: {deliveries['delivered_on_parsed'].isna().sum()}")
+
+# ===== POS PRODUCT RESOLUTION =====
+print("\n=== POS REF TYPES ===")
+print(pos['ref_type'].value_counts())
+
+print("\n=== POS REF SAMPLES ===")
+print(pos[['product_ref', 'ref_type']].head(10))
+
+# ===== POS PRODUCT RESOLUTION =====
+print("\n=== POS REF TYPES ===")
+print(pos['ref_type'].value_counts())
+
+print("\n=== POS REF SAMPLES ===")
+print(pos[['product_ref', 'ref_type']].head(10))
+
+# ===== CHECK FOR RETIRED CODES =====
+# Get all valid ERP codes
+valid_codes = set(products['product_code'].unique())
+
+# Check POS codes against valid codes
+pos_codes = pos[pos['ref_type'] == 'code']['product_ref'].unique()
+invalid_codes = [c for c in pos_codes if c not in valid_codes]
+
+print(f"\n=== RETIRED CODES ===")
+print(f"Total unique POS codes: {len(pos_codes)}")
+print(f"Invalid (retired) codes: {len(invalid_codes)}")
+print(f"First 10 invalid codes: {invalid_codes[:10]}")

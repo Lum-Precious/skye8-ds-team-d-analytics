@@ -4,15 +4,13 @@ import pandas as pd
 import warnings
 warnings.filterwarnings('ignore')
 
-st.set_page_config(page_title="Pharmacy Stock Dashboard", page_icon=":pill:", layout="wide")
-
+st.set_page_config(page_title="Retail Pharmacy Stock Dashboard", page_icon=":pill:", layout="wide")
 st.title(":pill: Pharmacy Stock Dashboard")
-st.markdown('<style>div.block-container{padding-top:1rem;}</style>', unsafe_allow_html=True)
 
 # ===== LOAD DATA =====
-df = pd.read_csv('data/cleaned_stock.csv')
-products = pd.read_csv('data/erp_products.csv')
-branches = pd.read_csv('data/erp_branches.csv')
+df = pd.read_csv('cleaned_stock.csv')
+products = pd.read_csv('erp_products.csv')
+branches = pd.read_csv('erp_branches.csv')
 
 # Merge product info
 df = df.merge(products[['product_code', 'product_name', 'category', 'reorder_level_packs', 'pack_size']], 
