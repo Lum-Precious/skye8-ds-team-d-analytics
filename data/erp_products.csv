@@ -1,0 +1,41 @@
+product_code,product_name,generic,strength,form,category,pack_size,unit_price_xaf,reorder_level_packs
+SKU1001,Paracetamol 500mg Tablets,Paracetamol,500mg,Tablet,Analgesic,30,68,25
+SKU1002,Ibuprofen 400mg Tablets,Ibuprofen,400mg,Tablet,Analgesic,20,25,20
+SKU1003,Amoxicillin 500mg Capsules,Amoxicillin,500mg,Capsule,Antibiotic,21,64,20
+SKU1004,Ciprofloxacin 500mg Tablets,Ciprofloxacin,500mg,Tablet,Antibiotic,10,147,10
+SKU1005,Metronidazole 400mg Tablets,Metronidazole,400mg,Tablet,Antibiotic,21,25,5
+SKU1006,Azithromycin 250mg Tablets,Azithromycin,250mg,Tablet,Antibiotic,6,339,20
+SKU1007,Artemether-Lumefantrine 20/120mg Tablets,Artemether-Lumefantrine,20/120mg,Tablet,Antimalarial,24,215,15
+SKU1008,Artesunate 60mg Injections,Artesunate,60mg,Injection,Antimalarial,1,397,20
+SKU1009,Quinine 300mg Tablets,Quinine,300mg,Tablet,Antimalarial,30,397,5
+SKU1010,Coartem 80/480mg Tablets,Coartem,80/480mg,Tablet,Antimalarial,6,461,15
+SKU1011,Metformin 500mg Tablets,Metformin,500mg,Tablet,Antidiabetic,60,345,25
+SKU1012,Glibenclamide 5mg Tablets,Glibenclamide,5mg,Tablet,Antidiabetic,30,405,20
+SKU1013,Amlodipine 5mg Tablets,Amlodipine,5mg,Tablet,Antihypertensive,30,79,25
+SKU1014,Lisinopril 10mg Tablets,Lisinopril,10mg,Tablet,Antihypertensive,28,118,20
+SKU1015,Hydrochlorothiazide 25mg Tablets,Hydrochlorothiazide,25mg,Tablet,Antihypertensive,30,187,25
+SKU1016,Omeprazole 20mg Capsules,Omeprazole,20mg,Capsule,Gastro,14,170,20
+SKU1017,Ranitidine 150mg Tablets,Ranitidine,150mg,Tablet,Gastro,20,104,5
+SKU1018,ORS Sachet 20.5g Sachets,ORS Sachet,20.5g,Sachet,Gastro,1,232,20
+SKU1019,Zinc Sulphate 20mg Tablets,Zinc Sulphate,20mg,Tablet,Gastro,10,149,5
+SKU1020,Cetirizine 10mg Tablets,Cetirizine,10mg,Tablet,Antihistamine,10,49,15
+SKU1021,Loratadine 10mg Tablets,Loratadine,10mg,Tablet,Antihistamine,10,209,15
+SKU1022,Salbutamol 100mcg Inhalers,Salbutamol,100mcg,Inhaler,Respiratory,1,275,25
+SKU1023,Prednisolone 5mg Tablets,Prednisolone,5mg,Tablet,Steroid,28,129,25
+SKU1024,Ferrous Sulphate 200mg Tablets,Ferrous Sulphate,200mg,Tablet,Supplement,30,102,25
+SKU1025,Folic Acid 5mg Tablets,Folic Acid,5mg,Tablet,Supplement,30,25,20
+SKU1026,Vitamin C 500mg Tablets,Vitamin C,500mg,Tablet,Supplement,20,66,15
+SKU1027,Multivitamin Tablets,Multivitamin,-,Tablet,Supplement,30,154,5
+SKU1028,Diclofenac 50mg Tablets,Diclofenac,50mg,Tablet,Analgesic,20,341,25
+SKU1029,Tramadol 50mg Capsules,Tramadol,50mg,Capsule,Analgesic,10,25,15
+SKU1030,Chlorhexidine 0.05% Solutions,Chlorhexidine,0.05%,Solution,Antiseptic,1,196,25
+SKU1031,Povidone Iodine 10% Solutions,Povidone Iodine,10%,Solution,Antiseptic,1,180,5
+SKU1032,Insulin Isophane 100IU/ml Injections,Insulin Isophane,100IU/ml,Injection,Antidiabetic,1,117,5
+SKU1033,Ceftriaxone 1g Injections,Ceftriaxone,1g,Injection,Antibiotic,1,32,25
+SKU1034,Gentamicin 80mg Injections,Gentamicin,80mg,Injection,Antibiotic,1,25,10
+SKU1035,Doxycycline 100mg Capsules,Doxycycline,100mg,Capsule,Antibiotic,10,25,5
+SKU1036,Erythromycin 250mg Tablets,Erythromycin,250mg,Tablet,Antibiotic,20,480,5
+SKU1037,Paracetamol 1000mg Tablets,Paracetamol,1000mg,Tablet,Analgesic,20,181,25
+SKU1038,Amoxicillin 250mg Capsules,Amoxicillin,250mg,Capsule,Antibiotic,21,140,20
+SKU1039,Metformin 850mg Tablets,Metformin,850mg,Tablet,Antidiabetic,60,586,10
+SKU1040,Cetirizine 5mg Tablets,Cetirizine,5mg,Tablet,Antihistamine,10,193,5
